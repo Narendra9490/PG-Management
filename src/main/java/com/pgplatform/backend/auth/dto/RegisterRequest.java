@@ -1,4 +1,5 @@
 package com.pgplatform.backend.auth.dto;
+import com.pgplatform.backend.auth.entity.Role;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -19,7 +20,7 @@ public class RegisterRequest {
     private String password;
 
     @NotBlank(message = "Role is required")
-    private String role;
+    private Role role;
 
 
     public String getFullName() {
@@ -58,11 +59,11 @@ public class RegisterRequest {
     }
 
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 }

@@ -25,6 +25,7 @@ public class SecurityConfig {
 
 
         http
+            .cors(cors -> {})
             .csrf(csrf -> csrf.disable())
 
 
@@ -37,28 +38,35 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers("/api/auth/**")
-                .permitAll()
-                
-                .requestMatchers("/api/admin/**")
-                .hasRole("ADMIN")
+            	    .requestMatchers("/api/auth/**")
+            	    .permitAll()
 
+            	    .requestMatchers("/api/setup/**")
+            	    .permitAll()
 
-                .requestMatchers("/api/owner/**")
-                .hasRole("OWNER")
+            	    .requestMatchers("/api/admin/**")
+            	    .hasRole("ADMIN")
 
+            	    // Customer-accessible endpoints
+            	    .requestMatchers(
+            	        "/api/owner/pg/customer/**",
+            	        "/api/owner/room/pg/**"
+            	    )
+            	    .hasAnyRole("CUSTOMER", "OWNER")
 
-                .requestMatchers("/api/customer/**")
-                .hasRole("CUSTOMER")
+            	    // Owner-only endpoints
+            	    .requestMatchers("/api/owner/**")
+            	    .hasRole("OWNER")
 
+            	    .requestMatchers("/api/customer/**")
+            	    .hasRole("CUSTOMER")
 
-                .requestMatchers("/api/user/profile")
-                .authenticated()
+            	    .requestMatchers("/api/user/profile")
+            	    .authenticated()
 
-                .anyRequest()
-                .authenticated()
-            )
-
+            	    .anyRequest()
+            	    .authenticated()
+            	)
 
             .addFilterBefore(
                 jwtAuthenticationFilter,

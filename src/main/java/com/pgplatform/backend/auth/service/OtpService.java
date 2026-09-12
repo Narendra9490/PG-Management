@@ -122,5 +122,18 @@ public class OtpService {
         return "OTP verified successfully";
 
     }
+    public String resendOtp(Long userId) {
+
+        User user = userRepository
+                .findById(userId)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        String otp = generateOtp(user.getId());
+
+        System.out.println("Resent OTP : " + otp);
+
+        return "OTP sent successfully";
+    }
 
 }

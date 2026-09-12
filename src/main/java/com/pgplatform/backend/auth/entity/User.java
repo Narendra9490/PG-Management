@@ -1,6 +1,8 @@
 package com.pgplatform.backend.auth.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -21,9 +23,12 @@ public class User {
     private String phoneNumber;
 
     private String password;
+    
+    
 
-    private String role;
-
+    @Enumerated(EnumType.STRING)
+    private Role role;
+    
     private boolean verified;
 
 
@@ -72,14 +77,13 @@ public class User {
     }
 
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
-
 
     public boolean isVerified() {
         return verified;

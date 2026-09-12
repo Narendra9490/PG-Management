@@ -161,4 +161,26 @@ public class RoomService {
 
         return "Room deleted successfully";
     }
+    public List<RoomResponse> getRoomsForCustomer(Long pgId) {
+
+        PG pg = pgRepository.findById(pgId)
+                .orElseThrow(() -> new RuntimeException("PG not found"));
+
+        List<Room> rooms = roomRepository.findByPg(pg);
+
+        List<RoomResponse> response = new ArrayList<>();
+
+        for (Room room : rooms) {
+
+            response.add(new RoomResponse(
+                    room.getId(),
+                    room.getRoomNumber(),
+                    room.getTotalBeds(),
+                    room.getAvailableBeds(),
+                    room.getMonthlyRent()
+            ));
+        }
+
+        return response;
+    }
 }

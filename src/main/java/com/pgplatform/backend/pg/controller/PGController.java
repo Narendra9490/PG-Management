@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pgplatform.backend.pg.dto.PGRequest;
@@ -73,6 +74,71 @@ public class PGController {
                 id,
                 authentication
         );
+
+    }
+    @GetMapping("/customer/search")
+    public List<PGResponse> searchPGByCity(
+            @RequestParam String city
+    ) {
+
+        return pgService.searchByCity(city);
+
+    }
+    @GetMapping("/customer/search/rent")
+    public List<PGResponse> searchByRent(
+            @RequestParam Double minRent,
+            @RequestParam Double maxRent
+    ) {
+
+        return pgService.searchByRent(
+                minRent,
+                maxRent
+        );
+
+    }
+    @GetMapping("/customer/search/beds")
+    public List<PGResponse> searchByAvailableBeds(
+            @RequestParam Integer availableBeds
+    ) {
+
+        return pgService.searchByAvailableBeds(
+                availableBeds
+        );
+
+    }
+    @GetMapping("/customer/search/filter")
+    public List<PGResponse> searchPGs(
+
+            @RequestParam(required = false) String city,
+
+            @RequestParam(required = false) Double minRent,
+
+            @RequestParam(required = false) Double maxRent,
+
+            @RequestParam(required = false) Integer availableBeds
+
+    ) {
+
+        return pgService.searchPGs(
+                city,
+                minRent,
+                maxRent,
+                availableBeds
+        );
+
+    }
+    @GetMapping("/customer/all")
+    public List<PGResponse> getAllPGs() {
+
+        return pgService.getAllPGs();
+
+    }
+    @GetMapping("/customer/{id}")
+    public PGResponse getPGById(
+            @PathVariable Long id
+    ) {
+
+        return pgService.getPGById(id);
 
     }
 

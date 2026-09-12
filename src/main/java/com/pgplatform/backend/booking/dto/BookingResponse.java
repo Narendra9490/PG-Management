@@ -7,25 +7,28 @@ import com.pgplatform.backend.booking.enums.BookingStatus;
 public class BookingResponse {
 
     private Long bookingId;
-
+    private String customerName;
+    private String customerEmail;
     private String pgName;
-
     private String roomNumber;
-
     private BookingStatus status;
-
     private LocalDateTime bookingDate;
 
     public BookingResponse() {
     }
 
-    public BookingResponse(Long bookingId,
-                           String pgName,
-                           String roomNumber,
-                           BookingStatus status,
-                           LocalDateTime bookingDate) {
+    public BookingResponse(
+            Long bookingId,
+            String customerName,
+            String customerEmail,
+            String pgName,
+            String roomNumber,
+            BookingStatus status,
+            LocalDateTime bookingDate) {
 
         this.bookingId = bookingId;
+        this.customerName = customerName;
+        this.customerEmail = customerEmail;
         this.pgName = pgName;
         this.roomNumber = roomNumber;
         this.status = status;
@@ -38,6 +41,22 @@ public class BookingResponse {
 
     public void setBookingId(Long bookingId) {
         this.bookingId = bookingId;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getCustomerEmail() {
+        return customerEmail;
+    }
+
+    public void setCustomerEmail(String customerEmail) {
+        this.customerEmail = customerEmail;
     }
 
     public String getPgName() {

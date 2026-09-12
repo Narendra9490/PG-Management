@@ -14,3 +14,25 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+cloudinary:
+  cloud-name: eosbq93u
+  api-key: 919511231868491
+  api-secret: OXe158pPEI1SG2Ablo5Cd9GYLdI
+
+phonepe:
+  client-id: YOUR_PHONEPE_CLIENT_ID
+  client-secret: YOUR_PHONEPE_CLIENT_SECRET
+  client-version: YOUR_PHONEPE_CLIENT_VERSION
+  environment: SANDBOX
+  callback-url: http://localhost:8080/api/payment/phonepe/callback
+  redirect-url: http://localhost:5173/customer/payment/success 
+ 
+ 
+whatsapp:
+  enabled: false
+  phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+  access-token: ${WHATSAPP_ACCESS_TOKEN:}
+  api-version: ${WHATSAPP_API_VERSION:v23.0}
+  template-name: rent_due_reminder
+  template-language: en_US

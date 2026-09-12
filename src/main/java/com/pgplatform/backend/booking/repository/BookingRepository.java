@@ -22,5 +22,4 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     // Bookings for a PG with a specific status
     List<Booking> findByPgAndStatus(PG pg, BookingStatus status);
-
 }

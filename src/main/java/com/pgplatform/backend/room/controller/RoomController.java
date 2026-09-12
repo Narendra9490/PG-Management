@@ -18,13 +18,17 @@ import com.pgplatform.backend.room.dto.RoomResponse;
 import com.pgplatform.backend.room.service.RoomService;
 
 @RestController
-@RequestMapping("/api/owner/room")
+@RequestMapping("/api")
 public class RoomController {
 
     @Autowired
     private RoomService roomService;
 
-    @PostMapping("/create/{pgId}")
+    // ==========================
+    // OWNER APIs
+    // ==========================
+
+    @PostMapping("/owner/room/create/{pgId}")
     public String createRoom(
             @PathVariable Long pgId,
             @RequestBody RoomRequest request,
@@ -36,9 +40,9 @@ public class RoomController {
                 request,
                 authentication
         );
-
     }
-    @GetMapping("/{pgId}")
+
+    @GetMapping("/owner/room/{pgId}")
     public List<RoomResponse> getRoomsByPG(
             @PathVariable Long pgId,
             Authentication authentication
@@ -49,7 +53,8 @@ public class RoomController {
                 authentication
         );
     }
-    @PutMapping("/update/{pgId}/{roomId}")
+
+    @PutMapping("/owner/room/update/{pgId}/{roomId}")
     public String updateRoom(
             @PathVariable Long pgId,
             @PathVariable Long roomId,
@@ -63,9 +68,9 @@ public class RoomController {
                 request,
                 authentication
         );
-
     }
-    @DeleteMapping("/delete/{pgId}/{roomId}")
+
+    @DeleteMapping("/owner/room/delete/{pgId}/{roomId}")
     public String deleteRoom(
             @PathVariable Long pgId,
             @PathVariable Long roomId,
@@ -77,7 +82,17 @@ public class RoomController {
                 roomId,
                 authentication
         );
-
     }
 
-} 
+    // ==========================
+    // CUSTOMER APIs
+    // ==========================
+
+    @GetMapping("/customer/room/pg/{pgId}")
+    public List<RoomResponse> getRoomsForCustomer(
+            @PathVariable Long pgId
+    ) {
+
+        return roomService.getRoomsForCustomer(pgId);
+    }
+}

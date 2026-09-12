@@ -10,16 +10,22 @@ public class PGResponse {
     private Double monthlyRent;
     private Integer totalRooms;
     private Integer availableBeds;
+    private Boolean active;
 
     public PGResponse() {
     }
 
-    public PGResponse(Long id, String name, String address,
-                      String city, String description,
-                      Double monthlyRent,
-                      Integer totalRooms,
-                      Integer availableBeds) {
-
+    public PGResponse(
+            Long id,
+            String name,
+            String address,
+            String city,
+            String description,
+            Double monthlyRent,
+            Integer totalRooms,
+            Integer availableBeds,
+            Boolean active
+    ) {
         this.id = id;
         this.name = name;
         this.address = address;
@@ -28,6 +34,7 @@ public class PGResponse {
         this.monthlyRent = monthlyRent;
         this.totalRooms = totalRooms;
         this.availableBeds = availableBeds;
+        this.active = active;
     }
 
     public Long getId() {
@@ -92,5 +99,13 @@ public class PGResponse {
 
     public void setAvailableBeds(Integer availableBeds) {
         this.availableBeds = availableBeds;
+    }
+
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
     }
 }
